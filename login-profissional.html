@@ -1,11 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Profissional</title>
+    <title>Hire Me - Criar Conta</title>
+    <link rel="stylesheet" href="assets/css/estyle-felipe.css">
 </head>
 <body>
-    
+
+    <main class="pagina">
+
+        <section class="painel-visual">
+            <div class="logo">Hire<span>ME!</span></div>
+
+            <h1>
+                Comece agora<br>
+                sua jornada<br>
+                de sucesso
+            </h1>
+
+            <ul class="beneficios">
+                <li>Acesso a milhares de vagas</li>
+                <li>Conexão com grandes empresas</li>
+                <li>Ferramentas para impulsionar<br>sua carreira</li>
+                <li>É rápido, fácil e gratuito</li>
+            </ul>
+
+            <div class="ilustracao">
+                <div class="circulo">
+                    <span>★</span>
+                    <span>★</span>
+                    <span>★</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="painel-formulario">
+
+            <h2>Crie sua conta</h2>
+
+            <div class="tipo-conta">
+                <button type="button" class="tipo ativo"
+                    data-tipo="profissional">
+                    Sou Profissional
+                </button>
+
+                <button type="button" class="tipo"
+                    data-tipo="empresa">
+                    Sou Empresa
+                </button>
+            </div>
+
+            <form id="formCadastro">
+
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Nome Completo"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="documento"
+                    placeholder="CPF"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="Senha"
+                    minlength="8"
+                    required
+                >
+
+                <label class="aceite">
+                    <input type="checkbox" id="termos" required>
+                    <span>
+                        Li e aceito os
+                        <a href="#">Termos de Uso</a> e
+                        <a href="#">Política de Privacidade</a>
+                    </span>
+                </label>
+
+                <p id="mensagem"></p>
+
+                <button type="submit" class="botao-criar">
+                    Criar conta
+                </button>
+
+            </form>
+
+            <p class="entrar">
+                Já tem uma conta?
+                <a href="#">Entrar</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="assets/js/escript-felipe.js"></script>
 </body>
 </html>
