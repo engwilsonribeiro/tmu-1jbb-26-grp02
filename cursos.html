@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hire Me! | Cursos</title>
+  <link rel="stylesheet" href="assets/css/cursos.css">
+</head>
+<body>
+
+  <main class="page">
+
+    <!-- MENU -->
+    <header class="topbar">
+      <a class="brand" href="cursos.html">Hire Me!</a>
+
+      <nav class="navigation" id="course-navigation" aria-label="Navegação principal">
+        <a href="cursos.html#inicio">Início</a>
+        <a href="#vagas">Vagas</a>
+        <a href="#freelancers">Freelancers</a>
+        <a class="active" href="cursos.html#cursos" aria-current="page">Cursos</a>
+        <a href="sobre.html">Sobre Nós</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="course-navigation">☰</button>
+    </header>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <h1>
+          Invista em você,<br>
+          impulsione sua carreira
+        </h1>
+
+        <p>
+          Cursos online com certificado para você<br class="desktop-only">
+          aprender onde e quando quiser.
+        </p>
+      </div>
+
+      <!-- Ilustração -->
+      <div class="hero-art" aria-label="Pessoa estudando com notebook">
+        <div class="dots"></div>
+        <div class="desk"></div>
+        <div class="cup">☕</div>
+
+        <div class="student">
+          <div class="hair"></div>
+          <div class="head"></div>
+          <div class="neck"></div>
+          <div class="body"></div>
+          <div class="arm"></div>
+        </div>
+
+        <div class="laptop">
+          <div class="screen"></div>
+          <div class="base"></div>
+        </div>
+
+        <div class="book">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURSOS -->
+    <section class="content" id="cursos">
+
+      <!-- BUSCA -->
+      <label class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Buscar cursos..."
+          aria-label="Buscar cursos"
+        >
+      </label>
+
+      <div class="course-layout">
+
+        <!-- CATEGORIAS -->
+        <aside class="categories">
+          <h2>Categorias</h2>
+
+          <button class="category active" data-category="Todas">
+            Todas
+          </button>
+
+          <button class="category" data-category="Tecnologia">
+            Tecnologia
+          </button>
+
+          <button class="category" data-category="Negócios">
+            Negócios
+          </button>
+
+          <button class="category" data-category="Marketing">
+            Marketing
+          </button>
+
+          <button class="category" data-category="Design">
+            Design
+          </button>
+
+          <button class="category" data-category="Desenvolvimento Pessoal">
+            Desenvolvimento Pessoal
+          </button>
+
+          <button class="category" data-category="Idiomas">
+            Idiomas
+          </button>
+        </aside>
+
+        <!-- CARDS DOS CURSOS -->
+        <div class="course-section">
+
+          <div class="section-heading">
+            <h2>Cursos em destaque</h2>
+            <button id="showAll" class="show-all">
+              Ver todos
+            </button>
+          </div>
+
+          <div class="course-grid" id="courseGrid">
+
+            <!-- CURSO 1 -->
+            <article class="course-card"
+              data-category="Tecnologia"
+              data-title="Excel do Básico ao Avançado">
+
+              <div class="course-icon excel">✳</div>
+
+              <h3>Excel do Básico<br>ao Avançado</h3>
+
+              <p class="meta">20h · Intermediário</p>
+
+              <p class="price">R$ 89,90</p>
+            </article>
+
+            <!-- CURSO 2 -->
+            <article class="course-card"
+              data-category="Marketing"
+              data-title="Marketing Digital Completo">
+
+              <div class="course-icon marketing">◎</div>
+
+              <h3>Marketing Digital<br>Completo</h3>
+
+              <p class="meta">30h · Iniciante</p>
+
+              <p class="price">R$ 89,00</p>
+            </article>
+
+            <!-- CURSO 3 -->
+            <article class="course-card"
+              data-category="Tecnologia"
+              data-title="Desenvolvimento Web Completo">
+
+              <div class="course-icon web">▣</div>
+
+              <h3>Desenvolvimento<br>Web Completo</h3>
+
+              <p class="meta">40h · Intermediário</p>
+
+              <p class="price">R$ 129,00</p>
+            </article>
+
+            <!-- CURSO 4 -->
+            <article class="course-card"
+              data-category="Desenvolvimento Pessoal"
+              data-title="Comunicação Eficaz">
+
+              <div class="course-icon communication">👩🏻‍💼</div>
+
+              <h3>Comunicação<br>Eficaz</h3>
+
+              <p class="meta">15h · Iniciante</p>
+
+              <p class="price">R$ 69,00</p>
+            </article>
+
+            <!-- CURSO 5 -->
+            <article class="course-card extra"
+              data-category="Design"
+              data-title="Design Gráfico Essencial">
+
+              <div class="course-icon design">✎</div>
+
+              <h3>Design Gráfico<br>Essencial</h3>
+
+              <p class="meta">25h · Iniciante</p>
+
+              <p class="price">R$ 79,00</p>
+            </article>
+
+            <!-- CURSO 6 -->
+            <article class="course-card extra"
+              data-category="Idiomas"
+              data-title="Inglês para o Trabalho">
+
+              <div class="course-icon language">🌐</div>
+
+              <h3>Inglês para<br>o Trabalho</h3>
+
+              <p class="meta">35h · Iniciante</p>
+
+              <p class="price">R$ 99,00</p>
+            </article>
+
+          </div>
+
+          <p class="no-results" id="noResults">
+            Nenhum curso encontrado.
+          </p>
+        </div>
+      </div>
+
+      <!-- BENEFÍCIOS -->
+      <footer class="benefits">
+
+        <div class="benefit">
+          <span class="benefit-icon">♧</span>
+          <p>Certificado<br>reconhecido</p>
+        </div>
+
+        <div class="benefit">
+          <span class="benefit-icon">♙</span>
+          <p>Aprenda no seu<br>tempo</p>
+        </div>
+
+        <div class="benefit">
+          <span class="benefit-icon">◴</span>
+          <p>Conteúdo<br>atualizado</p>
+        </div>
+
+        <div class="benefit">
+          <span class="benefit-icon">▣</span>
+          <p>Acesso em<br>qualquer lugar</p>
+        </div>
+
+      </footer>
+
+    </section>
+
+  </main>
+
+  <script src="assets/js/cursos.js"></script>
+</body>
+</html>
