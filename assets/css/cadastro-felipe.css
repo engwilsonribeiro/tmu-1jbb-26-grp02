@@ -1,0 +1,431 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #05244b;
+    --teal: #00ad9b;
+    --text: #102b45;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: white;
+    color: var(--text);
+}
+
+.login-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* LADO ESQUERDO */
+
+.welcome-panel {
+    position: relative;
+    overflow: hidden;
+    min-height: 620px;
+    padding: 20px 7%;
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 88% 8%,
+            rgba(0, 88, 173, .38) 0 100px,
+            transparent 101px
+        ),
+        linear-gradient(
+            135deg,
+            #062956 0%,
+            #001a3d 72%,
+            #032653 100%
+        );
+}
+
+.welcome-panel::before,
+.welcome-panel::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(0, 139, 226, .45);
+    border-radius: 50%;
+}
+
+.welcome-panel::before {
+    width: 390px;
+    height: 390px;
+    right: -185px;
+    top: -155px;
+}
+
+.welcome-panel::after {
+    width: 460px;
+    height: 460px;
+    right: -175px;
+    bottom: -275px;
+}
+
+/* LOGO */
+
+.brand {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.brand span {
+    margin-left: 3px;
+    padding: 0 4px;
+    border: 3px solid white;
+    border-radius: 5px;
+    font-size: 22px;
+}
+
+/* TEXTO DE BOAS-VINDAS */
+
+.welcome-copy {
+    position: relative;
+    z-index: 2;
+    margin: 38px 0 0 11%;
+}
+
+.welcome-copy h1 {
+    font-size: clamp(28px, 3.2vw, 36px);
+    line-height: 1.18;
+    font-weight: 800;
+}
+
+.welcome-copy p {
+    margin-top: 45px;
+    font-size: clamp(18px, 2vw, 23px);
+    line-height: 1.25;
+}
+
+/* ÍCONE DE USUÁRIO */
+
+.decorative-user {
+    position: absolute;
+    z-index: 2;
+    left: 55%;
+    bottom: 9%;
+    width: 170px;
+    height: 170px;
+
+    display: grid;
+    place-items: center;
+
+    border: 5px solid #00d7e5;
+    border-radius: 50%;
+
+    background: rgba(0, 50, 96, .35);
+
+    box-shadow:
+        0 0 0 2px rgba(0, 218, 235, .2),
+        0 0 20px rgba(0, 220, 240, .15);
+}
+
+.decorative-user svg {
+    width: 125px;
+    fill: none;
+    stroke: #f2f7ff;
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+/* DETALHES DO FUNDO */
+
+.dots {
+    position: absolute;
+    right: -5px;
+    top: 9%;
+    width: 125px;
+    height: 245px;
+    opacity: .65;
+
+    background-image:
+        radial-gradient(#00a9e8 1.5px, transparent 1.6px);
+
+    background-size: 14px 14px;
+}
+
+/* LADO DIREITO */
+
+.form-panel {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 66px 8% 40px;
+    background: white;
+}
+
+.form-content {
+    width: 100%;
+    max-width: 440px;
+}
+
+.form-content h2 {
+    color: #102b45;
+    font-size: 29px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.subtitle {
+    margin-top: 22px;
+    color: #333;
+    font-size: 17px;
+}
+
+/* FORMULÁRIO */
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    margin-top: 40px;
+}
+
+#loginForm input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+
+    border: 1px solid #aab8c7;
+    border-radius: 7px;
+
+    outline: none;
+    color: #172b3d;
+    font-size: 13px;
+
+    transition: .2s;
+}
+
+#loginForm input:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0, 173, 155, .12);
+}
+
+#loginForm > input {
+    margin-bottom: 13px;
+}
+
+/* SENHA */
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 45px !important;
+}
+
+.show-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    color: #65788a;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+/* ESQUECEU A SENHA */
+
+.forgot-link {
+    align-self: flex-end;
+    margin-top: 7px;
+
+    color: var(--teal);
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* BOTÃO ENTRAR */
+
+.submit-button {
+    height: 36px;
+    margin-top: 14px;
+
+    border: none;
+    border-radius: 7px;
+
+    color: white;
+    background: var(--teal);
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.submit-button:hover {
+    background: #009887;
+}
+
+.submit-button:active {
+    transform: scale(.99);
+}
+
+/* SEPARADOR */
+
+.separator {
+    margin: 24px 0;
+    color: #333;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* EMAIL MÁGICO */
+
+.magic-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    height: 42px;
+
+    border: 1px solid #aab8c7;
+    border-radius: 7px;
+
+    background: white;
+    color: #111;
+
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.magic-button:hover {
+    background: #f7fafc;
+}
+
+.envelope {
+    font-size: 25px;
+}
+
+/* CADASTRO */
+
+.signup {
+    margin-top: 74px;
+    color: #333;
+    text-align: center;
+    font-size: 14px;
+}
+
+.signup a {
+    color: var(--teal);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.signup a:hover {
+    text-decoration: underline;
+}
+
+/* MENSAGENS */
+
+.feedback {
+    min-height: 20px;
+    margin-top: 15px;
+    color: #008d7e;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ACESSIBILIDADE */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 760px) {
+
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-panel {
+        min-height: 280px;
+        padding: 18px 7%;
+    }
+
+    .welcome-copy {
+        margin: 26px 0 0 5%;
+    }
+
+    .welcome-copy h1 {
+        font-size: 27px;
+    }
+
+    .welcome-copy p {
+        margin-top: 16px;
+        font-size: 16px;
+    }
+
+    .decorative-user {
+        width: 105px;
+        height: 105px;
+        left: auto;
+        right: 9%;
+        bottom: 12%;
+        border-width: 3px;
+    }
+
+    .decorative-user svg {
+        width: 76px;
+    }
+
+    .form-panel {
+        padding: 38px 8% 30px;
+    }
+
+    .form-content h2 {
+        font-size: 25px;
+    }
+
+    .signup {
+        margin-top: 45px;
+    }
+}
+
+@media (max-width: 390px) {
+
+    .decorative-user {
+        width: 82px;
+        height: 82px;
+        right: 6%;
+    }
+
+    .decorative-user svg {
+        width: 60px;
+    }
+}

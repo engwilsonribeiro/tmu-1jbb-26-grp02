@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Hire Me</title>
+    <link rel="stylesheet" href="assets/css/cadastro-felipe.css">
+</head>
+<body>
+
+    <main class="login-page">
+
+        <!-- LADO ESQUERDO -->
+        <section class="welcome-panel">
+
+            <a class="brand" href="#">
+                Hire<span>Me!</span>
+            </a>
+
+            <div class="welcome-copy">
+                <h1>Bem-vindo(a)<br>de volta</h1>
+
+                <p>
+                    Faça o login e continue<br>
+                    conectando talentos e<br>
+                    oportunidades
+                </p>
+            </div>
+
+            <!-- ÍCONE DE USUÁRIO -->
+            <div class="decorative-user">
+                <svg viewBox="0 0 140 140">
+                    <circle cx="70" cy="43" r="29"></circle>
+                    <path d="M24 119c4-27 22-40 46-40s42 13 46 40"></path>
+                </svg>
+            </div>
+
+            <div class="dots"></div>
+
+        </section>
+
+        <!-- LADO DIREITO -->
+        <section class="form-panel">
+
+            <div class="form-content">
+
+                <h2>Entre em sua conta</h2>
+                <p class="subtitle">Sentimos sua falta</p>
+
+                <form id="loginForm">
+
+                    <label for="email" class="sr-only">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="password" class="sr-only">Senha</label>
+
+                    <div class="password-wrap">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Senha"
+                            minlength="6"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="togglePassword"
+                            aria-label="Mostrar senha"
+                        >
+                            ◉
+                        </button>
+
+                    </div>
+
+                    <a href="#" class="forgot-link" id="forgotLink">
+                        Esqueceu sua senha?
+                    </a>
+
+                    <button type="submit" class="submit-button">
+                        Entrar
+                    </button>
+
+                </form>
+
+                <div class="separator">
+                    Ou continuar com
+                </div>
+
+                <button class="magic-button" id="magicButton" type="button">
+                    <span class="envelope">✉</span>
+                    Email mágico
+                </button>
+
+                <p class="signup">
+                    Ainda não tem uma conta?
+                    <a href="login-profissional.html">Cadastre-se</a>
+                </p>
+
+                <p class="feedback" id="feedback"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="cadastro-felipe.js"></script>
+
+</body>
+</html>
