@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -17,21 +16,22 @@
 <body>
 
     <header class="cabecalho">
-        <a href="#inicio" class="logo">Hire Me!</a>
+        <a href="sobre.html" class="logo">Hire Me!</a>
 
         <button class="menu-toggle"
                 id="menu-toggle"
                 aria-label="Abrir menu"
-                aria-expanded="false">
+                aria-expanded="false"
+                aria-controls="menu">
             <i class="fa-solid fa-bars"></i>
         </button>
 
         <nav class="menu" id="menu">
-            <a href="#inicio">Início</a>
+            <a href="cursos.html#inicio">Início</a>
             <a href="#vagas">Vagas</a>
             <a href="#freelancers">Freelancers</a>
-            <a href="#cursos">Cursos</a>
-            <a href="#sobre" class="ativo">Sobre Nós</a>
+            <a href="cursos.html">Cursos</a>
+            <a href="sobre.html#sobre" class="ativo" aria-current="page">Sobre Nós</a>
         </nav>
     </header>
 
@@ -147,7 +147,7 @@
 
     </main>
 
-    <script src="js/script.js"></script>
+    <script src="assets/js/script.js"></script>
 
 </body>
 </html>
