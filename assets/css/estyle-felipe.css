@@ -1,0 +1,252 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: Arial, Helvetica, sans-serif;
+background: #f4f7f9;
+color: #102b45;
+}
+.pagina {
+display: grid;
+grid-template-columns: 1fr 1fr;
+min-height: 100vh;
+}
+/* Painel esquerdo */
+.painel-visual {
+position: relative;
+overflow: hidden;
+padding: 25px 7%;
+min-height: 700px;
+color: white;
+background:
+radial-gradient(circle at 100% 0%,
+#073d7c 0%, transparent 35%),
+linear-gradient(135deg, #041d43, #00183b);
+}
+.logo {
+font-size: 25px;
+font-weight: bold;
+letter-spacing: -1px;
+}
+.logo span {
+border: 3px solid white;
+border-radius: 5px;
+padding: 1px 4px;
+}
+.painel-visual h1 {
+margin: 35px 0 60px 10%;
+font-size: 29px;
+line-height: 1.1;
+}
+.beneficios {
+margin-left: 7%;
+list-style: none;
+}
+.beneficios li {
+position: relative;
+margin-bottom: 23px;
+padding-left: 30px;
+font-size: 16px;
+line-height: 1.4;
+}
+.beneficios li::before {
+content: "";
+position: absolute;
+left: 0;
+top: 1px;
+width: 16px;
+height: 9px;
+border-left: 4px solid #54d500;
+border-bottom: 4px solid #54d500;
+transform: rotate(-45deg);
+}
+/* Ilustração decorativa */
+.ilustracao {
+position: absolute;
+right: 7%;
+bottom: 8%;
+width: 165px;
+height: 165px;
+display: flex;
+justify-content: center;
+align-items: center;
+border: 4px solid #00baff;
+border-radius: 50%;
+box-shadow: 0 0 12px #00baff,
+inset 0 0 12px #00baff;
+}
+.circulo {
+width: 110px;
+height: 110px;
+display: flex;
+align-items: flex-end;
+justify-content: center;
+gap: 5px;
+padding-bottom: 10px;
+border: 3px solid #00c8ff;
+border-radius: 50%;
+color: #00c8ff;
+font-size: 21px;
+}
+.circulo::before {
+content: "♙";
+position: absolute;
+top: 12px;
+font-size: 65px;
+color: #00c8ff;
+}
+/* Painel direito */
+.painel-formulario {
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 25px 7%;
+background: #f5f8fa;
+}
+.painel-formulario h2 {
+margin-bottom: 60px;
+font-size: 27px;
+text-align: center;
+}
+/* Escolha do tipo de conta */
+.tipo-conta {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 17px;
+width: 100%;
+max-width: 440px;
+margin-bottom: 62px;
+}
+.tipo {
+min-height: 40px;
+border: 2px solid #00ad9d;
+border-radius: 7px;
+background: transparent;
+color: #00ad9d;
+font-weight: bold;
+cursor: pointer;
+}
+.tipo.ativo {
+background: #08284a;
+border-color: #08284a;
+color: white;
+}
+.tipo:hover {
+opacity: 0.85;
+}
+/* Formulário */
+#formCadastro {
+width: 100%;
+max-width: 440px;
+}
+#formCadastro > input:not([type="checkbox"]) {
+width: 100%;
+height: 39px;
+margin-bottom: 9px;
+padding: 0 13px;
+border: 1px solid #aab8c6;
+border-radius: 7px;
+outline: none;
+background: white;
+font-size: 12px;
+}
+#formCadastro > input:focus {
+border-color: #00ad9d;
+box-shadow: 0 0 4px #00ad9d;
+}
+/* Termos de uso */
+.aceite {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+margin-top: 3px;
+color: #777f87;
+font-size: 12px;
+line-height: 1.6;
+}
+.aceite input {
+width: 22px;
+height: 22px;
+flex-shrink: 0;
+accent-color: #00ad9d;
+}
+a {
+color: #00ad9d;
+font-weight: bold;
+text-decoration: none;
+}
+a:hover {
+text-decoration: underline;
+}
+/* Botão de cadastro */
+.botao-criar {
+width: 100%;
+min-height: 35px;
+margin-top: 42px;
+border: none;
+border-radius: 7px;
+background: #00ad9d;
+color: white;
+font-size: 13px;
+font-weight: bold;
+cursor: pointer;
+}
+.botao-criar:hover {
+background: #008f82;
+}
+.entrar {
+margin-top: 24px;
+color: #858b91;
+text-align: center;
+font-size: 13px;
+}
+#mensagem {
+margin-top: 10px;
+font-size: 12px;
+}
+#mensagem.erro {
+color: #c62828;
+}
+#mensagem.sucesso {
+color: #087e55;
+}
+/* Adaptação para celulares */
+@media (max-width: 700px) {
+.pagina {
+grid-template-columns: 1fr;
+}
+.painel-visual {
+min-height: 300px;
+}
+.painel-visual h1 {
+margin: 25px 0;
+font-size: 25px;
+}
+.beneficios {
+display: none;
+}
+.ilustracao {
+width: 110px;
+height: 110px;
+right: 8%;
+bottom: 12%;
+}
+.circulo {
+transform: scale(0.7);
+}
+.painel-formulario {
+padding: 30px 7% 40px;
+}
+.painel-formulario h2 {
+margin-bottom: 30px;
+}
+.tipo-conta {
+margin-bottom: 30px;
+gap: 10px;
+}
+.botao-criar {
+margin-top: 28px;
+}
+}

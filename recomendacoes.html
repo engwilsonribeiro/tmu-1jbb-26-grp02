@@ -1,11 +1,1194 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>HireMe - Recomendações</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul: #233c55;
+            --azul-escuro: #102f4b;
+            --turquesa: #00b4a6;
+            --fundo: #f5f8fa;
+            --cinza: #71869a;
+            --borda: #dfe6ea;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fundo);
+            color: #111;
+            min-height: 100vh;
+        }
+
+        /* MENU SUPERIOR */
+
+        header {
+            height: 30px;
+            background: var(--cinza);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 17px 0 7px;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #173650;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #173650;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            height: 100%;
+        }
+
+        nav a {
+            color: white;
+            font-size: 10px;
+            text-decoration: none;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.ativo {
+            border-bottom-color: var(--turquesa);
+        }
+
+        .botoes-menu {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 7px;
+            padding: 7px 12px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-entrar {
+            color: white;
+            background: transparent;
+            border: 1px solid #d5e0e8;
+        }
+
+        .btn-cadastrar {
+            color: white;
+            background: var(--turquesa);
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            filter: brightness(0.94);
+            transform: translateY(-1px);
+        }
+
+        /* CONTEÚDO */
+
+        main {
+            padding: 50px 15px 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .titulo-principal {
+            color: var(--azul-escuro);
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .subtitulo {
+            font-size: 10px;
+            color: #414141;
+        }
+
+        /* ÁREA DAS RECOMENDAÇÕES */
+
+        .area-recomendacoes {
+            display: grid;
+            grid-template-columns: 158px minmax(0, 1fr);
+            gap: 28px;
+            margin-top: 25px;
+            align-items: center;
+        }
+
+        /* COMO FUNCIONA */
+
+        .como-funciona {
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            padding: 10px 12px;
+            height: 160px;
+        }
+
+        .como-funciona h2 {
+            font-size: 8px;
+            margin-bottom: 15px;
+            color: #111;
+        }
+
+        .etapa {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 8px;
+            line-height: 1.4;
+        }
+
+        .icone-etapa {
+            font-size: 13px;
+            width: 15px;
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        /* VAGAS RECOMENDADAS */
+
+        .topo-vagas {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 10px 10px 12px;
+        }
+
+        .topo-vagas h2 {
+            font-size: 10px;
+            color: #111;
+        }
+
+        .ver-todos {
+            color: var(--turquesa);
+            border: none;
+            background: transparent;
+            font-size: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .ver-todos:hover {
+            text-decoration: underline;
+        }
+
+        .lista-vagas {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 34px;
+        }
+
+        .vaga {
+            height: 125px;
+            background: var(--azul);
+            border-radius: 13px;
+            padding: 14px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            transition: 0.2s;
+            cursor: pointer;
+            min-width: 0;
+        }
+
+        .vaga:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 16px #233c5525;
+        }
+
+        .vaga h3 {
+            font-size: 12px;
+            margin-bottom: 7px;
+            line-height: 1.2;
+        }
+
+        .empresa {
+            color: #e3ebf1;
+            font-size: 8px;
+            margin-bottom: 8px;
+        }
+
+        .local {
+            color: #e3ebf1;
+            font-size: 8px;
+        }
+
+        .compatibilidade {
+            color: var(--turquesa);
+            font-size: 8px;
+            margin-top: auto;
+        }
+
+        /* BANNER INFERIOR */
+
+        .banner {
+            margin: 47px 3px 0;
+            min-height: 65px;
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding-right: 31px;
+        }
+
+        .imagem-ia {
+            width: 67px;
+            min-width: 67px;
+            height: 67px;
+            background: #171329;
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .imagem-ia svg {
+            width: 46px;
+            height: 46px;
+        }
+
+        .texto-banner {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .texto-banner h2 {
+            font-size: 20px;
+            color: var(--azul-escuro);
+            margin-bottom: 8px;
+        }
+
+        .texto-banner p {
+            font-size: 10px;
+            color: #111;
+            line-height: 1.4;
+        }
+
+        .btn-atualizar {
+            background: var(--turquesa);
+            color: white;
+            font-weight: bold;
+            padding: 10px 12px;
+            white-space: nowrap;
+        }
+
+        /* JANELAS DOS BOTÕES */
+
+        .fundo-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #10243bc2;
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+        }
+
+        .fundo-modal.aberto {
+            display: flex;
+        }
+
+        .modal {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .modal h2 {
+            color: var(--azul-escuro);
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-right: 20px;
+        }
+
+        .modal p {
+            color: #48545e;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .fechar {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            border: none;
+            background: transparent;
+            font-size: 25px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .formulario {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .formulario label {
+            color: var(--azul-escuro);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .formulario input,
+        .formulario textarea {
+            display: block;
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px;
+            border: 1px solid var(--borda);
+            border-radius: 7px;
+            font: inherit;
+            font-size: 12px;
+        }
+
+        .formulario input:focus,
+        .formulario textarea:focus {
+            outline: 1px solid var(--turquesa);
+        }
+
+        .vaga-modal {
+            padding: 12px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .vaga-modal:hover {
+            background: var(--fundo);
+        }
+
+        .vaga-modal h3 {
+            color: var(--azul);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .vaga-modal p {
+            margin-bottom: 3px;
+        }
+
+        .aviso {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--azul-escuro);
+            color: white;
+            border-radius: 8px;
+            padding: 13px 18px;
+            font-size: 12px;
+            z-index: 200;
+            display: none;
+            box-shadow: 0 5px 15px #0002;
+        }
+
+        .aviso.mostrar {
+            display: block;
+        }
+
+        /* ADAPTAÇÃO PARA CELULARES */
+
+        @media (min-width: 1000px) {
+            main {
+                padding-top: 55px;
+            }
+
+            .area-recomendacoes {
+                grid-template-columns: 200px minmax(0, 1fr);
+                gap: 35px;
+            }
+
+            .como-funciona {
+                height: 180px;
+                padding: 14px;
+            }
+
+            .etapa {
+                font-size: 10px;
+                margin-bottom: 14px;
+            }
+
+            .como-funciona h2 {
+                font-size: 9px;
+            }
+
+            .vaga {
+                height: 150px;
+                padding: 17px;
+            }
+
+            .vaga h3 {
+                font-size: 14px;
+            }
+
+            .empresa,
+            .local,
+            .compatibilidade {
+                font-size: 10px;
+            }
+
+            .lista-vagas {
+                gap: 25px;
+            }
+
+            .banner {
+                margin-top: 55px;
+                min-height: 80px;
+            }
+
+            .imagem-ia {
+                width: 80px;
+                min-width: 80px;
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                height: auto;
+                min-height: 55px;
+                padding: 10px 12px;
+                flex-wrap: wrap;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 12px;
+                overflow-x: auto;
+            }
+
+            nav a {
+                font-size: 11px;
+                padding: 8px 0;
+                white-space: nowrap;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .botoes-menu {
+                gap: 5px;
+            }
+
+            .btn {
+                padding: 8px 9px;
+                font-size: 10px;
+            }
+
+            main {
+                padding: 35px 16px;
+            }
+
+            .titulo-principal {
+                font-size: 19px;
+            }
+
+            .subtitulo {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .area-recomendacoes {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                margin-top: 28px;
+            }
+
+            .como-funciona {
+                height: auto;
+                padding: 15px;
+            }
+
+            .como-funciona h2 {
+                font-size: 10px;
+            }
+
+            .etapa {
+                font-size: 11px;
+                margin-bottom: 13px;
+            }
+
+            .lista-vagas {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .vaga {
+                height: 145px;
+                padding: 18px;
+            }
+
+            .vaga h3 {
+                font-size: 15px;
+            }
+
+            .empresa,
+            .local,
+            .compatibilidade {
+                font-size: 11px;
+            }
+
+            .topo-vagas {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .topo-vagas h2 {
+                font-size: 13px;
+            }
+
+            .ver-todos {
+                font-size: 10px;
+            }
+
+            .banner {
+                margin-top: 35px;
+                padding: 0 15px 18px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .imagem-ia {
+                width: calc(100% + 30px);
+                height: 75px;
+                margin: 0 -15px;
+                border-radius: 12px 12px 0 0;
+            }
+
+            .texto-banner {
+                flex-basis: 100%;
+            }
+
+            .texto-banner h2 {
+                font-size: 21px;
+            }
+
+            .texto-banner p {
+                font-size: 12px;
+            }
+
+            .btn-atualizar {
+                width: 100%;
+                padding: 12px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/navigation.css">
 </head>
+
 <body>
-    
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" alt="Hire Me!">
+        </a>
+
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="index.html">Início</a>
+            <a href="Vagas.html">Vagas</a>
+            <a href="freelancers.html">Freelancers</a>
+            <a href="cursos.html">Cursos</a>
+            <a href="sobre.html">Sobre Nós</a>
+        </nav>
+
+        <div class="botoes-menu">
+            <button type="button" class="btn-entrar" id="entrar">
+                Entrar
+            </button>
+
+            <button type="button" class="btn-cadastrar" id="cadastrar">
+                Cadastre-se
+            </button>
+        </div>
+
+    </header>
+
+    <!-- PÁGINA PRINCIPAL -->
+
+    <main id="inicio">
+
+        <section>
+            <h1 class="titulo-principal">
+                Recomendações para você
+            </h1>
+
+            <p class="subtitulo">
+                Nossa IA encontrou oportunidades que combinam com você
+            </p>
+        </section>
+
+        <section class="area-recomendacoes">
+
+            <!-- COMO FUNCIONA -->
+
+            <aside class="como-funciona">
+
+                <h2>COMO FUNCIONA?</h2>
+
+                <div class="etapa">
+                    <span class="icone-etapa">▧</span>
+                    <span>Analisamos seu currículo</span>
+                </div>
+
+                <div class="etapa">
+                    <span class="icone-etapa">⌕</span>
+                    <span>Identificamos suas habilidades</span>
+                </div>
+
+                <div class="etapa">
+                    <span class="icone-etapa">▤</span>
+                    <span>Comparamos com vagas disponíveis</span>
+                </div>
+
+                <div class="etapa">
+                    <span class="icone-etapa">♧</span>
+                    <span>Recomendamos as melhores oportunidades</span>
+                </div>
+
+            </aside>
+
+            <!-- VAGAS RECOMENDADAS -->
+
+            <div class="recomendacoes">
+
+                <div class="topo-vagas">
+                    <h2>Vagas recomendadas</h2>
+
+                    <button class="ver-todos" id="verTodas">
+                        VER TODOS
+                    </button>
+                </div>
+
+                <div class="lista-vagas" id="listaRecomendada"></div>
+
+            </div>
+
+        </section>
+
+        <!-- BANNER DE ATUALIZAÇÃO -->
+
+        <section class="banner">
+
+            <div class="imagem-ia">
+
+                <!-- ÍCONE DE INTELIGÊNCIA ARTIFICIAL -->
+
+                <svg viewBox="0 0 100 100"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <g stroke="#00b4d8"
+                       stroke-width="1.3"
+                       stroke-linecap="round">
+
+                        <circle cx="50" cy="50" r="12"/>
+                        <circle cx="50" cy="50" r="23"/>
+                        <circle cx="50" cy="50" r="34"/>
+
+                        <path d="M50 16V38 M50 62V84"/>
+                        <path d="M16 50H38 M62 50H84"/>
+
+                        <path d="M26 26L42 42 M58 58L74 74"/>
+                        <path d="M74 26L58 42 M42 58L26 74"/>
+
+                        <path d="M50 5V13 M50 87V95"/>
+                        <path d="M5 50H13 M87 50H95"/>
+
+                        <path d="M34 16L39 25 M61 75L66 84"/>
+                        <path d="M16 34L25 39 M75 61L84 66"/>
+
+                        <path d="M66 16L61 25 M39 75L34 84"/>
+                        <path d="M84 34L75 39 M25 61L16 66"/>
+
+                        <circle cx="50" cy="50" r="5"
+                                fill="#00b4d8"/>
+
+                        <circle cx="50" cy="16" r="2"
+                                fill="#00b4d8"/>
+
+                        <circle cx="84" cy="50" r="2"
+                                fill="#00b4d8"/>
+
+                        <circle cx="50" cy="84" r="2"
+                                fill="#00b4d8"/>
+
+                        <circle cx="16" cy="50" r="2"
+                                fill="#00b4d8"/>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+            <div class="texto-banner">
+
+                <h2>Melhore suas recomendações</h2>
+
+                <p>
+                    Mantenha seu perfil sempre atualizado para receber
+                    sugestões cada vez mais precisas
+                </p>
+
+            </div>
+
+            <button class="btn btn-atualizar" id="atualizarPerfil">
+                Atualizar perfil
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- JANELA DE INTERAÇÃO -->
+
+    <div class="fundo-modal" id="fundoModal">
+
+        <div class="modal">
+
+            <button class="fechar" id="fecharModal">×</button>
+
+            <h2 id="tituloModal">HireMe</h2>
+
+            <div id="conteudoModal"></div>
+
+        </div>
+
+    </div>
+
+    <div class="aviso" id="aviso"></div>
+
+    <script>
+        // VAGAS DISPONÍVEIS
+
+        const vagas = [
+            {
+                titulo: "Product Manager",
+                empresa: "Tech solutions",
+                local: "São Paulo, SP · Híbrido",
+                compatibilidade: 95,
+                descricao: "Responsável por planejar produtos, definir prioridades e acompanhar resultados."
+            },
+            {
+                titulo: "Analista de dados",
+                empresa: "Data insights",
+                local: "Híbrido",
+                compatibilidade: 92,
+                descricao: "Responsável por analisar informações, criar relatórios e apoiar decisões."
+            },
+            {
+                titulo: "UX Designer",
+                empresa: "inave brands",
+                local: "São Paulo, SP · Híbrido",
+                compatibilidade: 90,
+                descricao: "Responsável por criar experiências digitais e melhorar a usabilidade de interfaces."
+            },
+            {
+                titulo: "Desenvolvedor Front-end",
+                empresa: "Nuvem Digital",
+                local: "Remoto",
+                compatibilidade: 88,
+                descricao: "Desenvolvimento de páginas e interfaces utilizando HTML, CSS e JavaScript."
+            },
+            {
+                titulo: "Assistente de Marketing",
+                empresa: "Conecta Mídia",
+                local: "Campinas, SP · Presencial",
+                compatibilidade: 84,
+                descricao: "Apoio em campanhas, redes sociais e planejamento de conteúdo."
+            },
+            {
+                titulo: "Designer Gráfico",
+                empresa: "Estúdio Aurora",
+                local: "Remoto",
+                compatibilidade: 80,
+                descricao: "Criação de peças gráficas, materiais digitais e identidade visual."
+            }
+        ];
+
+        // ELEMENTOS DA PÁGINA
+
+        const listaRecomendada = document.getElementById(
+            "listaRecomendada"
+        );
+
+        const fundoModal = document.getElementById("fundoModal");
+        const tituloModal = document.getElementById("tituloModal");
+        const conteudoModal = document.getElementById("conteudoModal");
+        const aviso = document.getElementById("aviso");
+
+        // CRIAR CARTÕES
+
+        function criarCartao(vaga, indice) {
+            return `
+                <article class="vaga" data-vaga="${indice}">
+
+                    <h3>${vaga.titulo}</h3>
+
+                    <p class="empresa">${vaga.empresa}</p>
+
+                    <p class="local">${vaga.local}</p>
+
+                    <p class="compatibilidade">
+                        ${vaga.compatibilidade}% de compatibilidade
+                    </p>
+
+                </article>
+            `;
+        }
+
+        // MOSTRAR AS TRÊS VAGAS DA IMAGEM
+
+        function mostrarRecomendacoes() {
+            listaRecomendada.innerHTML = vagas
+                .slice(0, 3)
+                .map((vaga, indice) => criarCartao(vaga, indice))
+                .join("");
+        }
+
+        // ABRIR JANELA
+
+        function abrirModal(titulo, conteudo) {
+            tituloModal.textContent = titulo;
+            conteudoModal.innerHTML = conteudo;
+            fundoModal.classList.add("aberto");
+        }
+
+        // FECHAR JANELA
+
+        function fecharModal() {
+            fundoModal.classList.remove("aberto");
+        }
+
+        document.getElementById("fecharModal").addEventListener(
+            "click",
+            fecharModal
+        );
+
+        fundoModal.addEventListener("click", function(evento) {
+            if (evento.target === fundoModal) {
+                fecharModal();
+            }
+        });
+
+        document.addEventListener("keydown", function(evento) {
+            if (evento.key === "Escape") {
+                fecharModal();
+            }
+        });
+
+        // DETALHES DAS VAGAS
+
+        listaRecomendada.addEventListener("click", function(evento) {
+            const cartao = evento.target.closest("[data-vaga]");
+
+            if (!cartao) return;
+
+            const indice = Number(cartao.dataset.vaga);
+            const vaga = vagas[indice];
+
+            abrirModal(
+                vaga.titulo,
+                `
+                    <p><strong>Empresa:</strong> ${vaga.empresa}</p>
+
+                    <p><strong>Local:</strong> ${vaga.local}</p>
+
+                    <p>${vaga.descricao}</p>
+
+                    <p>
+                        <strong>Compatibilidade:</strong>
+                        ${vaga.compatibilidade}%
+                    </p>
+
+                    <button class="btn btn-cadastrar"
+                            id="demonstrarInteresse">
+                        Tenho interesse
+                    </button>
+                `
+            );
+
+            document.getElementById(
+                "demonstrarInteresse"
+            ).addEventListener("click", function() {
+                fecharModal();
+                mostrarAviso(
+                    "Seu interesse foi registrado nesta demonstração!"
+                );
+            });
+        });
+
+        // VER TODAS AS VAGAS
+
+        document.getElementById("verTodas").addEventListener(
+            "click",
+            function() {
+                const conteudo = vagas.map((vaga, indice) => `
+                    <div class="vaga-modal" data-indice="${indice}">
+                        <h3>${vaga.titulo}</h3>
+                        <p>${vaga.empresa}</p>
+                        <p>${vaga.local}</p>
+                        <p>
+                            ${vaga.compatibilidade}% de compatibilidade
+                        </p>
+                    </div>
+                `).join("");
+
+                abrirModal("Todas as vagas", conteudo);
+            }
+        );
+
+        // ABRIR DETALHES TAMBÉM NA LISTA COMPLETA
+
+        conteudoModal.addEventListener("click", function(evento) {
+            const cartao = evento.target.closest("[data-indice]");
+
+            if (!cartao) return;
+
+            const indice = Number(cartao.dataset.indice);
+            const vaga = vagas[indice];
+
+            abrirModal(
+                vaga.titulo,
+                `
+                    <p><strong>Empresa:</strong> ${vaga.empresa}</p>
+                    <p><strong>Local:</strong> ${vaga.local}</p>
+                    <p>${vaga.descricao}</p>
+                    <p>
+                        <strong>Compatibilidade:</strong>
+                        ${vaga.compatibilidade}%
+                    </p>
+                `
+            );
+        });
+
+        // AVISOS
+
+        function mostrarAviso(mensagem) {
+            aviso.textContent = mensagem;
+            aviso.classList.add("mostrar");
+
+            clearTimeout(mostrarAviso.timer);
+
+            mostrarAviso.timer = setTimeout(function() {
+                aviso.classList.remove("mostrar");
+            }, 3000);
+        }
+
+        // ATUALIZAR PERFIL
+
+        document.getElementById("atualizarPerfil").addEventListener(
+            "click",
+            function() {
+                const perfilSalvo = JSON.parse(
+                    localStorage.getItem("hiremePerfil") || "{}"
+                );
+
+                abrirModal(
+                    "Melhore suas recomendações",
+                    `
+                        <form class="formulario" id="formPerfil">
+
+                            <label>
+                                Nome completo
+                                <input
+                                    name="nome"
+                                    required
+                                    value="${perfilSalvo.nome || ""}"
+                                    placeholder="Digite seu nome"
+                                >
+                            </label>
+
+                            <label>
+                                E-mail
+                                <input
+                                    name="email"
+                                    type="email"
+                                    required
+                                    value="${perfilSalvo.email || ""}"
+                                    placeholder="seuemail@email.com"
+                                >
+                            </label>
+
+                            <label>
+                                Área profissional
+                                <input
+                                    name="area"
+                                    value="${perfilSalvo.area || ""}"
+                                    placeholder="Ex.: Tecnologia, Design..."
+                                >
+                            </label>
+
+                            <label>
+                                Suas habilidades
+                                <textarea
+                                    name="habilidades"
+                                    rows="3"
+                                    placeholder="Ex.: comunicação, programação..."
+                                >${perfilSalvo.habilidades || ""}</textarea>
+                            </label>
+
+                            <button class="btn btn-cadastrar" type="submit">
+                                Salvar perfil
+                            </button>
+
+                        </form>
+                    `
+                );
+
+                document.getElementById("formPerfil").addEventListener(
+                    "submit",
+                    function(evento) {
+                        evento.preventDefault();
+
+                        const dados = Object.fromEntries(
+                            new FormData(evento.target).entries()
+                        );
+
+                        localStorage.setItem(
+                            "hiremePerfil",
+                            JSON.stringify(dados)
+                        );
+
+                        fecharModal();
+
+                        mostrarAviso("Perfil atualizado com sucesso!");
+
+                        if (dados.nome) {
+                            document.querySelector(
+                                ".titulo-principal"
+                            ).textContent =
+                                "Recomendações para você, " +
+                                dados.nome.split(" ")[0];
+                        }
+                    }
+                );
+            }
+        );
+
+        // ENTRAR
+
+        document.getElementById("entrar").addEventListener(
+            "click",
+            function() {
+                abrirModal(
+                    "Entrar na HireMe",
+                    `
+                        <form class="formulario" id="formLogin">
+
+                            <label>
+                                E-mail
+                                <input
+                                    type="email"
+                                    name="email"
+                                    required
+                                    placeholder="Seu e-mail"
+                                >
+                            </label>
+
+                            <label>
+                                Senha
+                                <input
+                                    type="password"
+                                    name="senha"
+                                    required
+                                    placeholder="Sua senha"
+                                >
+                            </label>
+
+                            <button class="btn btn-cadastrar" type="submit">
+                                Entrar
+                            </button>
+
+                        </form>
+                    `
+                );
+
+                document.getElementById("formLogin").addEventListener(
+                    "submit",
+                    function(evento) {
+                        evento.preventDefault();
+
+                        fecharModal();
+
+                        mostrarAviso(
+                            "Demonstração: login real ainda não configurado."
+                        );
+                    }
+                );
+            }
+        );
+
+        // CADASTRAR-SE
+
+        document.getElementById("cadastrar").addEventListener(
+            "click",
+            function() {
+                document.getElementById("atualizarPerfil").click();
+            }
+        );
+
+        // CARREGAR A PÁGINA
+
+        mostrarRecomendacoes();
+
+        // RECUPERAR PERFIL SALVO
+
+        try {
+            const perfil = JSON.parse(
+                localStorage.getItem("hiremePerfil") || "{}"
+            );
+
+            if (perfil.nome) {
+                document.querySelector(
+                    ".titulo-principal"
+                ).textContent =
+                    "Recomendações para você, " +
+                    perfil.nome.split(" ")[0];
+            }
+        } catch (erro) {
+            console.log("Perfil ainda não cadastrado.");
+        }
+    </script>
+
 </body>
 </html>

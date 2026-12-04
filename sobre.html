@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,7 +7,8 @@
 
     <title>Sobre Nós | Hire Me!</title>
 
-    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/sobre.css">
+    <link rel="stylesheet" href="assets/css/navigation.css">
 
     <!-- Ícones -->
     <link rel="stylesheet"
@@ -17,22 +17,20 @@
 <body>
 
     <header class="cabecalho">
-        <a href="#inicio" class="logo">Hire Me!</a>
-
-        <button class="menu-toggle"
-                id="menu-toggle"
-                aria-label="Abrir menu"
-                aria-expanded="false">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <nav class="menu" id="menu">
-            <a href="#inicio">Início</a>
-            <a href="#vagas">Vagas</a>
-            <a href="#freelancers">Freelancers</a>
-            <a href="#cursos">Cursos</a>
-            <a href="#sobre" class="ativo">Sobre Nós</a>
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" alt="Hire Me!">
+        </a>
+        <nav class="menu" aria-label="Navegação principal">
+            <a href="index.html">Início</a>
+            <a href="Vagas.html">Vagas</a>
+            <a href="freelancers.html">Freelancers</a>
+            <a href="cursos.html">Cursos</a>
+            <a href="sobre.html" class="ativo" aria-current="page">Sobre Nós</a>
         </nav>
+        <div class="botoes-menu">
+            <a href="login-profissional.html" class="btn-entrar">Entrar</a>
+            <a href="cadastro.html" class="btn-cadastrar">Cadastre-se</a>
+        </div>
     </header>
 
     <main class="container" id="inicio">
@@ -146,8 +144,6 @@
         </footer>
 
     </main>
-
-    <script src="js/script.js"></script>
 
 </body>
 </html>

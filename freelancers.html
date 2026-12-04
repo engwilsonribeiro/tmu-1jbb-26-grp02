@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HireMe - Freelancers</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7f9;
+    color: #0c2944;
+}
+
+/* CABEÇALHO */
+header {
+    height: 45px;
+    background: #78899a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 13px 0 8px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #102d49;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo span {
+    border: 3px solid #102d49;
+    border-radius: 5px;
+    padding: 0 3px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    height: 100%;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+}
+
+nav a:hover {
+    color: #00d2bd;
+}
+
+nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -12px;
+    height: 3px;
+    background: #00b9a5;
+}
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn-login,
+.btn-register {
+    padding: 9px 17px;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+    color: white;
+}
+
+.btn-login {
+    background: transparent;
+    border: 1px solid white;
+}
+
+.btn-register {
+    background: #00ae9e;
+    border: 1px solid #00ae9e;
+    font-weight: bold;
+}
+
+button {
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(0.92);
+}
+
+/* BANNER */
+.hero {
+    height: 167px;
+    background: #0c2742 url("assets/images/banner-fundo.png") center / cover no-repeat;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 8% 20px 5.4%;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 38px;
+    line-height: 1.17;
+    margin-bottom: 14px;
+    letter-spacing: -0.8px;
+}
+
+.hero p {
+    font-size: 13px;
+}
+
+/* CONTEÚDO */
+main {
+    padding: 15px 2.2% 30px;
+}
+
+/* FILTROS */
+.filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8.5%;
+    margin-bottom: 15px;
+}
+
+.filters select {
+    width: 100%;
+    height: 32px;
+    padding: 0 13px;
+    border: 1px solid #a7b4c0;
+    border-radius: 8px;
+    background: white;
+    color: #777;
+    font-size: 13px;
+    outline: none;
+}
+
+.filters select:focus {
+    border-color: #00b9a5;
+}
+
+/* CATEGORIAS */
+.section-title {
+    font-size: 14px;
+    margin: 0 5px 17px;
+}
+
+.categories {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 2px 17px;
+    flex-wrap: wrap;
+}
+
+.category {
+    background: #dce2e6;
+    border: none;
+    color: #555b60;
+    padding: 7px 9px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.category.selected,
+.category:hover {
+    background: #00b9a5;
+    color: white;
+}
+
+/* TÍTULO DOS FREELANCERS */
+.featured-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 5px 16px;
+}
+
+.featured-header h2 {
+    font-size: 14px;
+}
+
+.view-all {
+    background: transparent;
+    border: none;
+    color: #00ae9e;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* CARTÕES */
+.freelancers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7%;
+    padding: 0 5%;
+}
+
+.card {
+    background: #eef0f3;
+    border-radius: 8px;
+    min-width: 0;
+    min-height: 235px;
+    padding: 11px 10px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #0c274215;
+}
+
+.avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    background: #d8dfe4;
+}
+
+.card h3 {
+    color: #111;
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+.profession {
+    color: #92969a;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.rating {
+    color: #555;
+    font-size: 9px;
+    margin-bottom: 12px;
+}
+
+.star {
+    color: #ffbb00;
+    font-size: 16px;
+    vertical-align: -2px;
+    margin-right: 3px;
+}
+
+.price {
+    font-size: 9px;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 13px;
+}
+
+.profile-btn {
+    width: 85%;
+    min-height: 29px;
+    border: 2px solid #00b9a5;
+    color: #00a994;
+    background: transparent;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: auto;
+}
+
+.profile-btn:hover {
+    color: white;
+    background: #00b9a5;
+}
+
+.empty-message {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    color: #687786;
+    grid-column: 1 / -1;
+}
+
+/* JANELAS */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #061b2dcc;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    padding: 28px;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 12px;
+    position: relative;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.modal-content input {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid #cbd4dc;
+    border-radius: 6px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #00ae9e;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.close-modal {
+    position: absolute;
+    right: 13px;
+    top: 9px;
+    font-size: 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+#modal-description {
+    line-height: 1.6;
+    color: #687786;
+    margin-bottom: 18px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    nav {
+        gap: 14px;
+    }
+
+    .header-buttons {
+        gap: 6px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .filters {
+        gap: 3%;
+    }
+
+    .freelancers {
+        gap: 20px;
+        padding: 0 2%;
+    }
+
+    .avatar {
+        width: 75px;
+        height: 75px;
+    }
+}
+
+@media (max-width: 650px) {
+    header {
+        height: auto;
+        min-height: 55px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        justify-content: space-between;
+        gap: 18px;
+        height: 35px;
+    }
+
+    nav a {
+        flex-shrink: 0;
+        font-size: 12px;
+    }
+
+    nav a.active::after {
+        bottom: -10px;
+    }
+
+    .btn-login,
+    .btn-register {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .hero {
+        height: 175px;
+        padding: 18px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        max-width: 250px;
+        line-height: 1.5;
+    }
+
+    main {
+        padding: 18px 14px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .categories {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .category {
+        font-size: 11px;
+    }
+
+    .freelancers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 0;
+    }
+
+    .card {
+        min-height: 230px;
+    }
+}
+
+@media (max-width: 350px) {
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .freelancers {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<link rel="stylesheet" href="assets/css/navigation.css">
+</head>
+
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <img src="assets/images/logo.png" alt="Hire Me!">
+    </a>
+
+    <nav class="menu" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="Vagas.html">Vagas</a>
+        <a href="freelancers.html" class="ativo" aria-current="page">Freelancers</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="sobre.html">Sobre Nós</a>
+    </nav>
+
+    <div class="botoes-menu">
+        <a href="login-profissional.html" class="btn-entrar">Entrar</a>
+        <a href="cadastro.html" class="btn-cadastrar">Cadastre-se</a>
+    </div>
+</header>
+
+<section class="hero" id="inicio">
+    <div>
+        <h1>Encontre freelancers<br>para seu projeto</h1>
+        <p>Profissionais qualificados prontos para ajudar você.</p>
+    </div>
+</section>
+
+<main>
+
+    <section class="filters">
+        <select id="service-filter">
+            <option value="">Que serviço você precisa?</option>
+            <option value="design">Design e criação</option>
+            <option value="dev">Desenvolvimento</option>
+            <option value="marketing">Marketing Digital</option>
+            <option value="redacao">Redação e tradução</option>
+            <option value="administracao">Administração</option>
+            <option value="video">Vídeo e animação</option>
+        </select>
+
+        <select id="category-filter">
+            <option value="">Categoria</option>
+            <option value="design">Design e criação</option>
+            <option value="dev">Desenvolvimento</option>
+            <option value="marketing">Marketing Digital</option>
+            <option value="redacao">Redação e tradução</option>
+            <option value="administracao">Administração</option>
+            <option value="video">Vídeo e animação</option>
+        </select>
+
+        <select id="level-filter">
+            <option value="">Todos os níveis</option>
+            <option value="iniciante">Iniciante</option>
+            <option value="intermediario">Intermediário</option>
+            <option value="especialista">Especialista</option>
+        </select>
+    </section>
+
+    <section>
+        <h2 class="section-title">Categorias populares</h2>
+
+        <div class="categories">
+            <button class="category" data-category="design">Design e Criação</button>
+            <button class="category" data-category="dev">Desenvolvimento</button>
+            <button class="category" data-category="marketing">Marketing Digital</button>
+            <button class="category" data-category="redacao">Redação e tradução</button>
+            <button class="category" data-category="administracao">Administração</button>
+            <button class="category" data-category="video">Vídeo e animação</button>
+        </div>
+    </section>
+
+    <section id="freelancers">
+        <div class="featured-header">
+            <h2>Freelancers em destaque</h2>
+            <button class="view-all" id="view-all">Ver Todos</button>
+        </div>
+
+        <div class="freelancers" id="freelancer-list">
+
+            <article class="card" data-category="dev" data-level="especialista"
+                data-name="Lucas Henrique" data-price="120"
+                data-description="Especialista em criação de sites, páginas web e sistemas personalizados.">
+
+                <img class="avatar"
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=85"
+                    alt="Lucas Henrique">
+
+                <h3>Lucas Henrique</h3>
+                <p class="profession">Desenvolvedor Web</p>
+                <p class="rating"><span class="star">★</span>5.0 (217 Avaliações)</p>
+                <p class="price">A partir de R$ 120/h</p>
+                <button class="profile-btn" onclick="verPerfil(this)">Ver perfil</button>
+            </article>
+
+            <article class="card" data-category="design" data-level="especialista"
+                data-name="Mariana Beatriz" data-price="150"
+                data-description="Designer especializada em identidade visual, logotipos e peças gráficas.">
+
+                <img class="avatar"
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=85"
+                    alt="Mariana Beatriz">
+
+                <h3>Mariana Beatriz</h3>
+                <p class="profession">Designer Gráfico</p>
+                <p class="rating"><span class="star">★</span>4.6 (540 Avaliações)</p>
+                <p class="price">A partir de R$ 150/h</p>
+                <button class="profile-btn" onclick="verPerfil(this)">Ver perfil</button>
+            </article>
+
+            <article class="card" data-category="administracao" data-level="intermediario"
+                data-name="Gabriel Santos" data-price="90"
+                data-description="Profissional com experiência em planejamento, organização e gestão de projetos.">
+
+                <img class="avatar"
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&h=200&q=85"
+                    alt="Gabriel Santos">
+
+                <h3>Gabriel Santos</h3>
+                <p class="profession">Especialista em CEO</p>
+                <p class="rating"><span class="star">★</span>4.8 (146 Avaliações)</p>
+                <p class="price">A partir de R$ 90/h</p>
+                <button class="profile-btn" onclick="verPerfil(this)">Ver perfil</button>
+            </article>
+
+            <article class="card" data-category="marketing" data-level="especialista"
+                data-name="Ana Clara Rodrigues" data-price="160"
+                data-description="Copywriter especializada em textos persuasivos, anúncios e conteúdo digital.">
+
+                <img class="avatar"
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&h=200&q=85"
+                    alt="Ana Clara Rodrigues">
+
+                <h3>Ana Clara Rodrigues</h3>
+                <p class="profession">Copywriter</p>
+                <p class="rating"><span class="star">★</span>5.0 (321 Avaliações)</p>
+                <p class="price">A partir de R$ 160/h</p>
+                <button class="profile-btn" onclick="verPerfil(this)">Ver perfil</button>
+            </article>
+
+            <p class="empty-message" id="empty-message">
+                Nenhum freelancer encontrado para esses filtros.
+            </p>
+        </div>
+    </section>
+</main>
+
+<!-- JANELA DE LOGIN/CADASTRO -->
+<div class="modal" id="account-modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="fecharModal()">&times;</button>
+        <h2 id="modal-title">Entrar na HireMe</h2>
+
+        <form id="account-form">
+            <input id="account-name" type="text" placeholder="Seu nome"
+                autocomplete="name" style="display:none;">
+
+            <input type="email" placeholder="Seu e-mail" required>
+            <input type="password" placeholder="Sua senha" minlength="6" required>
+
+            <button type="submit" class="submit-btn" id="account-submit">Entrar</button>
+        </form>
+
+        <p id="account-feedback" style="margin-top:14px;font-size:12px;color:#687786;"></p>
+    </div>
+</div>
+
+<!-- JANELA DO PERFIL -->
+<div class="modal" id="profile-modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="fecharPerfil()">&times;</button>
+        <h2 id="profile-title">Perfil do freelancer</h2>
+        <p id="modal-description"></p>
+        <p id="profile-price" style="font-weight:bold;margin-bottom:18px;"></p>
+        <button class="submit-btn" onclick="solicitarContato()">Tenho interesse</button>
+        <p id="profile-feedback" style="margin-top:12px;font-size:12px;color:#687786;"></p>
+    </div>
+</div>
+
+<script>
+const serviceFilter = document.getElementById("service-filter");
+const categoryFilter = document.getElementById("category-filter");
+const levelFilter = document.getElementById("level-filter");
+const cards = [...document.querySelectorAll(".card")];
+const emptyMessage = document.getElementById("empty-message");
+const categoryButtons = document.querySelectorAll(".category");
+
+// FILTROS
+function filtrarFreelancers() {
+    const service = serviceFilter.value;
+    const category = categoryFilter.value;
+    const level = levelFilter.value;
+    let total = 0;
+
+    cards.forEach(card => {
+        const visible =
+            (!service || card.dataset.category === service) &&
+            (!category || card.dataset.category === category) &&
+            (!level || card.dataset.level === level);
+
+        card.style.display = visible ? "flex" : "none";
+
+        if (visible) total++;
+    });
+
+    emptyMessage.style.display = total === 0 ? "block" : "none";
+}
+
+serviceFilter.addEventListener("change", filtrarFreelancers);
+categoryFilter.addEventListener("change", filtrarFreelancers);
+levelFilter.addEventListener("change", filtrarFreelancers);
+
+// CATEGORIAS
+categoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const categoria = button.dataset.category;
+        const selecionado = button.classList.contains("selected");
+
+        categoryButtons.forEach(item => item.classList.remove("selected"));
+
+        if (selecionado) {
+            categoryFilter.value = "";
+            serviceFilter.value = "";
+        } else {
+            button.classList.add("selected");
+            categoryFilter.value = categoria;
+            serviceFilter.value = "";
+        }
+
+        filtrarFreelancers();
+    });
+});
+
+// VER TODOS
+document.getElementById("view-all").addEventListener("click", () => {
+    serviceFilter.value = "";
+    categoryFilter.value = "";
+    levelFilter.value = "";
+
+    categoryButtons.forEach(button => button.classList.remove("selected"));
+
+    filtrarFreelancers();
+});
+
+// LOGIN E CADASTRO
+function abrirModal(tipo) {
+    const nome = document.getElementById("account-name");
+    const titulo = document.getElementById("modal-title");
+    const botao = document.getElementById("account-submit");
+
+    document.getElementById("account-feedback").textContent = "";
+
+    if (tipo === "cadastro") {
+        titulo.textContent = "Criar sua conta";
+        botao.textContent = "Cadastrar";
+        nome.style.display = "block";
+        nome.required = true;
+    } else {
+        titulo.textContent = "Entrar na HireMe";
+        botao.textContent = "Entrar";
+        nome.style.display = "none";
+        nome.required = false;
+    }
+
+    document.getElementById("account-modal").style.display = "flex";
+}
+
+function fecharModal() {
+    document.getElementById("account-modal").style.display = "none";
+}
+
+document.getElementById("account-form").addEventListener("submit", event => {
+    event.preventDefault();
+
+    document.getElementById("account-feedback").textContent =
+        "Demonstração: conecte um sistema de autenticação para habilitar sua conta.";
+});
+
+// PERFIL
+function verPerfil(botao) {
+    const card = botao.closest(".card");
+
+    document.getElementById("profile-title").textContent = card.dataset.name;
+    document.getElementById("modal-description").textContent = card.dataset.description;
+    document.getElementById("profile-price").textContent =
+        "A partir de R$ " + card.dataset.price + "/h";
+
+    document.getElementById("profile-feedback").textContent = "";
+    document.getElementById("profile-modal").style.display = "flex";
+}
+
+function fecharPerfil() {
+    document.getElementById("profile-modal").style.display = "none";
+}
+
+function solicitarContato() {
+    document.getElementById("profile-feedback").textContent =
+        "Demonstração: o contato poderá ser habilitado com um sistema de mensagens.";
+}
+
+// FECHAR JANELAS
+window.addEventListener("click", event => {
+    if (event.target.classList.contains("modal")) {
+        event.target.style.display = "none";
+    }
+});
+
+window.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        fecharModal();
+        fecharPerfil();
+    }
+});
+</script>
+
+</body>
+</html>
